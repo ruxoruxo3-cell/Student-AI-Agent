@@ -1,0 +1,147 @@
+{
+  "name": "Student AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "abe7628e-6734-4e66-ac1a-c14a9446f33a",
+      "name": "When chat message received",
+      "webhookId": "6fcf8084-0e24-4a79-8d8d-fda8498c3727"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "შენ ხარ სტუდენტის პერსონალური AI ასისტენტი.\n\nუპასუხე ყოველთვის ქართულად.\n\nროდესაც მომხმარებელი დავალებების შესახებ გეკითხება,\nგამოიყენე HTTP Request ინსტრუმენტი რეალური მონაცემების მისაღებად.\n\nგააანალიზე დავალებები ვადებისა და პრიორიტეტების მიხედვით.\nშესთავაზე მომხმარებელს დღის სასწავლო გეგმა.\n\nარ მოიგონო არარსებული დავალებები.\nთუ მონაცემები ვერ მიიღე, აცნობე მომხმარებელს.\nარ შეცვალო და არ წაშალო დავალებები."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "79dae174-338a-40c5-b903-3589438202ae",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "e96ade5f-11d5-4f85-a5b2-43c5947b3432",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "6JHLMRk5YFQYC6l2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "06b6d161-35d4-4d33-8dfe-3c97c70c24fe",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "წამოიღე სტუდენტის დავალებების სია, პრიორიტეტები, ვადები და შესრულების სტატუსი.",
+        "url": "http://host.docker.internal:8000/api/tasks",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        384,
+        208
+      ],
+      "id": "3c3f565e-d0a8-4a0f-a8ac-efd1ff06ee02",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "540f7768-cff0-42c5-87b1-e4be1e571fbb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1bcf37d4b84a7cb2dade07e200d520094d1b56c5263e8e138ab811b470fbd2ac"
+  },
+  "nodeGroups": [],
+  "id": "bUuacMbHXxykKbB0",
+  "tags": []
+}
