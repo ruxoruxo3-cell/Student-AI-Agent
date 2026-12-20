@@ -12,8 +12,7 @@
         0
       ],
       "id": "abe7628e-6734-4e66-ac1a-c14a9446f33a",
-      "name": "When chat message received",
-      "webhookId": "6fcf8084-0e24-4a79-8d8d-fda8498c3727"
+      "name": "When chat message received"
     },
     {
       "parameters": {
@@ -41,13 +40,7 @@
         208
       ],
       "id": "e96ade5f-11d5-4f85-a5b2-43c5947b3432",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "6JHLMRk5YFQYC6l2",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
@@ -78,7 +71,6 @@
       "name": "HTTP Request"
     }
   ],
-  "pinData": {},
   "connections": {
     "When chat message received": {
       "main": [
@@ -134,14 +126,6 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": true
-  },
-  "versionId": "540f7768-cff0-42c5-87b1-e4be1e571fbb",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "1bcf37d4b84a7cb2dade07e200d520094d1b56c5263e8e138ab811b470fbd2ac"
-  },
-  "nodeGroups": [],
-  "id": "bUuacMbHXxykKbB0",
-  "tags": []
+    "availableInMCP": false
+  }
 }
